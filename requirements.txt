@@ -1,0 +1,15 @@
+torch >= 2.6.0
+numpy
+torchvision
+pycocotools
+PyYAML
+tensorboard
+scipy
+tabulate
+torch-linear-assignment
+opencv-python
+
+
+# option
+# onnx
+# onnxruntime

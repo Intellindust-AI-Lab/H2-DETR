@@ -1,0 +1,16 @@
+__include__: [
+  '../dataset/coco.yml',
+  '../h2detr/h2detr_x.yml',
+  'h2detr_seg.yml'
+]
+
+output_dir: outputs/h2detr_seg_x
+
+HierarchicalHybridViTAdapter:
+  name: h2vit_smallplus_seg
+  weights_path: h2vits/h2vit_smallplus_seg.pth
+
+H2DETRTransformer:
+  eval_idx: -2
+
+eval_spatial_size: [640, 640] # h w

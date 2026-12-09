@@ -1,0 +1,38 @@
+__include__: [
+  '../dataset/coco.yml',
+  '../h2detr/h2detr_l.yml',
+  'h2detr_seg.yml'
+]
+
+output_dir: outputs/h2detr_seg_l
+
+HierarchicalHybridViTAdapter:
+  name: h2vit_small_seg
+  weights_path: h2vits/h2vit_small_seg.pth
+
+
+optimizer:
+  type: AdamW
+  params: 
+    -
+      # except norm/bn/bias in backbone
+      params: '^(?=.*.backbone)(?!.*(?:norm|bn|bias)).*$'  
+      lr: 0.0000025
+    -
+      # including all norm/bn/bias in backbone
+      params: '^(?=.*.backbone)(?=.*(?:norm|bn|bias)).*$'    
+      lr: 0.0000025
+      weight_decay: 0.
+    - 
+      # including all norm/bn/bias except for the backbone
+      params: '^(?!.*\.backbone)(?=.*(?:norm|bn|bias)).*$'
+      weight_decay: 0.
+
+  lr: 0.0005
+  betas: [0.9, 0.999]
+  weight_decay: 0.000125
+
+H2DETRTransformer:
+  eval_idx: -2
+
+eval_spatial_size: [640, 640] # h w

@@ -1,0 +1,29 @@
+__include__: [
+  '../dataset/coco.yml',
+  '../h2detr/h2detr_s.yml',
+  'h2detr_seg.yml',
+]
+
+output_dir: outputs/h2detr_seg_s
+
+HierarchicalHybridViTAdapter:
+  name: h2vit_tiny_seg
+  weights_path: h2vits/h2vit_tiny_seg.pth
+
+
+H2DETRTransformer:
+  eval_idx: -2
+
+eval_spatial_size: [640, 640] # h w
+
+
+train_dataloader:
+  dataset: 
+    transforms:
+      mosaic_epoch: 36
+      mosaic_prob: 0.5
+      stop_epoch: 72
+
+  collate_fn:
+    mixup_prob: 0.5
+    mixup_epoch: 36

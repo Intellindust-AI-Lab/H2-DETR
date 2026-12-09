@@ -1,0 +1,32 @@
+__include__: [
+  '../h2detr/h2detr_x.yml',
+  '../dataset/obj365_detection.yml',
+]
+
+output_dir: outputs/h2detr_x_o365
+
+
+HierarchicalHybridViTAdapter:
+  name: h2vit_smallplus
+  weights_path: h2vits/h2vit_smallplus.pth
+
+
+epochs: 36
+
+
+eval_spatial_size: [640, 640] # h w
+
+
+train_dataloader:
+  dataset: 
+    transforms:
+      mosaic_epoch: 0
+      mosaic_prob: 0
+      stop_epoch: 36
+
+  collate_fn:
+    mixup_prob: 0
+    mixup_epoch: 0
+
+
+

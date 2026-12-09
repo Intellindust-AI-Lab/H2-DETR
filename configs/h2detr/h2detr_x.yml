@@ -1,0 +1,76 @@
+__include__: [
+  '../dataset/coco.yml',
+  'h2detr.yml',
+]
+
+output_dir: outputs/h2detr_x
+
+
+HierarchicalHybridViTAdapter:
+  name: h2vit_smallplus
+  embed_dims: [384, 384, 384]
+  depths: [4, 8, 2]
+  num_heads: [1, 6, 6]
+  proj_dim: 256
+  ffn_ratio: 6
+  weights_path: h2vits/h2vit_smallplus.pth
+  expansion: 1
+  conv_act: relu
+
+Encoder:
+  in_channels: [256, 256, 256]
+  hidden_dim: 256
+  depth_mult: 1
+  expansion: 1.5
+
+H2DETRTransformer:
+  feat_channels: [256, 256, 256]
+  hidden_dim: 256
+  num_layers: 4
+  eval_idx: -1
+  dim_feedforward: 2048
+
+
+optimizer:
+  type: AdamW
+  params: 
+    -
+      # except norm/bn/bias in backbone
+      params: '^(?=.*.backbone)(?!.*(?:norm|bn|bias)).*$'  
+      lr: 0.0000025
+    -
+      # including all norm/bn/bias in backbone
+      params: '^(?=.*.backbone)(?=.*(?:norm|bn|bias)).*$'    
+      lr: 0.0000025
+      weight_decay: 0.
+    - 
+      # including all norm/bn/bias except for the backbone
+      params: '^(?!.*\.backbone)(?=.*(?:norm|bn|bias)).*$'
+      weight_decay: 0.
+
+  lr: 0.0005
+  betas: [0.9, 0.999]
+  weight_decay: 0.000125
+
+epochs: 50
+warmup_iter: 2000
+lr_gamma: 0.5
+
+
+eval_spatial_size: [640, 640] # h w
+
+
+train_dataloader:
+  dataset: 
+    transforms:
+      mosaic_epoch: 24
+      mosaic_prob: 0.75
+      stop_epoch: 48
+
+
+  collate_fn:
+    mixup_prob: 0.75
+    mixup_epoch: 24
+
+
+
