@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://intellindust-ai-lab.github.io/projects/H2-DETR"><img src="https://img.shields.io/badge/Webpage-H2--DETR-blue.svg" alt="Webpage"></a>
-  <a href="#"><img src="https://img.shields.io/badge/arXiv-H2--DETR-orange.svg" alt="arXiv"></a>
+  <a href="https://arxiv.org/pdf/2612.14489"><img src="https://img.shields.io/badge/arXiv-paper-orange.svg" alt="arXiv"></a>
   <a href="./LICENSE.md"><img src="https://img.shields.io/badge/License-H2--DETR%20License-green.svg" alt="License"></a>
 </p>
 
@@ -393,4 +393,13 @@ Additional utilities and tools can be found in the [tools](./tools/) directory:
   ```
 
 ## 7. Citation
-  
+If you find H2-DETR useful in your research, please consider citing:
+
+```bibtex
+@article{liu2026h2detr,
+  title={{H2-DETR}: Hierarchical Hybrid Vision Transformer for Real-Time Object Detection},
+  author={Liu, Longfei and Li, Yuting and Feng, Zhe and Ye, Ke and Kai, Shixiong and Chen, Dexiong and Huang, Weiran and Yu, Xuanlong and Shen, Xi},
+  journal={arXiv preprint arXiv:2612.14489},
+  year={2026}
+}
+```
