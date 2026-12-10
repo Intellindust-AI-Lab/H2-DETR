@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/capsule2077">Longfei Liu</a><sup>1*</sup>, <a href="https://yutingli0606.github.io/">Yuting Li</a><sup>2,3*</sup>, <a href="https://fengzheai.com/">Zhe Feng</a><sup>1</sup>, <a href="https://openreview.net/profile?id=~Ke_Ye2">Ke Ye</a><sup>3</sup>, <a href="https://openreview.net/profile?id=~Shixiong_Kai1">Shixiong Kai</a><sup>3</sup>,   &nbsp; <br> <a href="https://dexiong.me/">Dexiong Chen</a><sup>4</sup>, <a href="https://mifa.sjtu.edu.cn/~weiranhuang/">Weiran Huang</a><sup>2</sup>, <a href="https://xuanlong-yu.github.io/">Xuanlong Yu</a><sup>1</sup>, <a href="https://xishen0220.github.io/">Xi Shen</a><sup>1†</sup>
+  <a href="https://github.com/capsule2077">Longfei Liu</a><sup>1*</sup>, <a href="https://github.com/YutingLi0606">Yuting Li</a><sup>2,3*</sup>, <a href="https://fengzheai.com/">Zhe Feng</a><sup>1</sup>, <a href="https://openreview.net/profile?id=~Ke_Ye2">Ke Ye</a><sup>3</sup>, <a href="https://openreview.net/profile?id=~Shixiong_Kai1">Shixiong Kai</a><sup>3</sup>,   &nbsp; <br> <a href="https://dexiong.me/">Dexiong Chen</a><sup>4</sup>, <a href="https://mifa.sjtu.edu.cn/~weiranhuang/">Weiran Huang</a><sup>2</sup>, <a href="https://xuanlong-yu.github.io/">Xuanlong Yu</a><sup>1</sup>, <a href="https://xishen0220.github.io/">Xi Shen</a><sup>1†</sup>
 </p>
 
 <p align="center">
