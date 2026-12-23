@@ -525,7 +525,7 @@ class HierarchicalHybridVisionTransformer(nn.Module):
 class HierarchicalHybridViTAdapter(nn.Module):
     pretrained_urls = {
         # detection
-        # "h2vit_nano": "coming soon",
+        "h2vit_nano": "https://github.com/capsule2077/H2-DETR/releases/download/v1/h2vit_nano.pth",
         "h2vit_tiny": "https://github.com/capsule2077/H2-DETR/releases/download/v1/h2vit_tiny.pth",
         "h2vit_tinyplus": "https://github.com/capsule2077/H2-DETR/releases/download/v1/h2vit_tinyplus.pth",
         "h2vit_small": "https://github.com/capsule2077/H2-DETR/releases/download/v1/h2vit_small.pth",

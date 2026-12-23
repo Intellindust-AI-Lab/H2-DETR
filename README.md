@@ -9,11 +9,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/capsule2077">Longfei Liu</a><sup>1*</sup>, <a href="https://github.com/YutingLi0606">Yuting Li</a><sup>2,3*</sup>, <a href="https://fengzheai.com/">Zhe Feng</a><sup>1</sup>, <a href="https://openreview.net/profile?id=~Ke_Ye2">Ke Ye</a><sup>3</sup>, <a href="https://openreview.net/profile?id=~Shixiong_Kai1">Shixiong Kai</a><sup>3</sup>,   &nbsp; <br> <a href="https://dexiong.me/">Dexiong Chen</a><sup>4</sup>, <a href="https://mifa.sjtu.edu.cn/~weiranhuang/">Weiran Huang</a><sup>2</sup>, <a href="https://xuanlong-yu.github.io/">Xuanlong Yu</a><sup>1</sup>, <a href="https://xishen0220.github.io/">Xi Shen</a><sup>1†</sup>
+  <a href="https://github.com/capsule2077">Longfei Liu</a><sup>1*</sup>, <a href="https://github.com/YutingLi0606">Yuting Li</a><sup>2,3*</sup>, <a href="https://fengzheai.com/">Zhe Feng</a><sup>1,4</sup>, <a href="https://openreview.net/profile?id=~Ke_Ye2">Ke Ye</a><sup>3</sup>, <a href="https://openreview.net/profile?id=~Shixiong_Kai1">Shixiong Kai</a><sup>3</sup>,   &nbsp; <br> <a href="https://dexiong.me/">Dexiong Chen</a><sup>5</sup>, <a href="https://mifa.sjtu.edu.cn/~weiranhuang/">Weiran Huang</a><sup>2</sup>, <a href="https://xuanlong-yu.github.io/">Xuanlong Yu</a><sup>1</sup>, <a href="https://xishen0220.github.io/">Xi Shen</a><sup>1†</sup>
 </p>
 
 <p align="center">
-  <sup>1</sup> <a href="https://github.com/Intellindust-AI-Lab">Intellindust AI Lab</a>　<sup>2</sup> Shanghai Jiao Tong University　<sup>3</sup> Huawei Noah's Ark Lab　  &nbsp; <br> <sup>4</sup> The Hong Kong University of Science and Technology (Guangzhou)
+  <sup>1</sup> <a href="https://github.com/Intellindust-AI-Lab">Intellindust AI Lab</a>　<sup>2</sup> Shanghai Jiao Tong University　<sup>3</sup> Huawei Noah's Ark Lab　  &nbsp; <br> <sup>4</sup> Institute of Automation, Chinese Academy of Sciences　&nbsp; <br> <sup>5</sup> The Hong Kong University of Science and Technology (Guangzhou)
 </p>
 
 <p align="center">
@@ -27,6 +27,7 @@
 
 ## Updates
 
+- **[2026-12-23]** We release H2-DETR-N (Nano), achieving 48.0 AP with 4M parameters.
 - **[2026-12-10]** Initial release of H2-DETR
 
 ## Table of Contents
@@ -36,7 +37,8 @@
 - [Model Configuration](#4-model-configuration)
 - [Usage](#5-usage)
 - [Tools](#6-tools)
-- [Citation](#7-citation)
+- [Acknowledgments](#7-acknowledgments)
+- [Citation](#8-citation)
 
 ---
 
@@ -51,6 +53,7 @@
 
 | Model | Extra Sup. | Size | AP<sub>50:95</sub> | #Params | GFLOPs | Latency (ms) | Config | Log | Checkpoint |
 |:-----:|:----------:|:----:|:------------------:|:-------:|:------:|:------------:|:------:|:---:|:----------:|
+| **H2-DETR-N** | -- | 640 | 48.0 | 4 | 23 | 3.31 | [config](./configs/h2detr/h2detr_n.yml) | - | [Weights](https://github.com/capsule2077/H2-DETR/releases/download/v1/h2detr_n.pth) |
 | **H2-DETR-S** | -- | 640 | 53.1 | 10 | 55 | 5.20 | [config](./configs/h2detr/h2detr_s.yml) | - | [Weights](https://github.com/capsule2077/H2-DETR/releases/download/v1/h2detr_s.pth) |
 | **H2-DETR-S** | O365 | 640 | 55.1 | 10 | 55 | 5.20 | - | - | - |
 | **H2-DETR-M** | -- | 640 | 56.0 | 20 | 99 | 7.71 | [config](./configs/h2detr/h2detr_m.yml) | - | [Weights](https://github.com/capsule2077/H2-DETR/releases/download/v1/h2detr_m.pth) |
@@ -240,7 +243,7 @@ __include__: [
 ]
 
 HierarchicalHybridViTAdapter:
-  name: h2vit_tiny                     # h2vit_tiny | h2vit_tinyplus | h2vit_small | h2vit_smallplus
+  name: h2vit_tiny                     # h2vit_nano | h2vit_tiny | h2vit_tinyplus | h2vit_small | h2vit_smallplus
   embed_dims: [192, 192, 192]
   depths: [4, 6, 2]
   num_heads: [1, 3, 3]
@@ -325,7 +328,7 @@ CUDA_VISIBLE_DEVICES=0,1,2,3 torchrun --standalone --nproc_per_node=4 \
   train.py -c configs/h2detr_seg/h2detr_seg_{SIZE}.yml --use-amp --seed=0
 ```
 
-Replace `{SIZE}` with `s`, `m`, `l`, or `x` based on your chosen model size.
+For object detection, replace `{SIZE}` with `n`, `s`, `m`, `l`, or `x`. For instance segmentation, use `s`, `m`, `l`, or `x`.
 
 ### Evaluation
 
@@ -392,7 +395,11 @@ Additional utilities and tools can be found in the [tools](./tools/) directory:
   python tools/deployment/export_onnx.py -c configs/h2detr_seg/h2detr_seg_{SIZE}.yml -r h2detr_seg_{SIZE}.pth
   ```
 
-## 7. Citation
+## 7. Acknowledgments
+
+We built H2-DETR on [EdgeCrafter](https://github.com/Intellindust-AI-Lab/EdgeCrafter). We thank the teams behind EdgeCrafter, [DINOv3](https://github.com/facebookresearch/dinov3), and [LingBot-Vision](https://github.com/Robbyant/lingbot-vision) for sharing their work with the community.
+
+## 8. Citation
 If you find H2-DETR useful in your research, please consider citing:
 
 ```bibtex
