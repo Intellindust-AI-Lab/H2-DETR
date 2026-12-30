@@ -320,7 +320,11 @@ class TransformerDecoder(nn.Module):
         return value.permute(0, 2, 3, 1).split(split_shape, dim=-1)
 
     def convert_to_deploy(self):
-        self.project = weighting_function(self.reg_max, self.up, self.reg_scale, deploy=True)
+        # Keep the derived constant on the model device without changing checkpoints.
+        self.register_buffer(
+            "project", weighting_function(self.reg_max, self.up, self.reg_scale, deploy=True),
+            persistent=False,
+        )
         self.layers = self.layers[:self.eval_idx + 1]
         self.lqe_layers = nn.ModuleList([nn.Identity()] * (self.eval_idx) + [self.lqe_layers[self.eval_idx]])
 

@@ -22,6 +22,7 @@ from PIL import Image
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../")))
 from engine.core import YAMLConfig
+from engine.misc.dist_utils import initialize_npu
 from engine.data.dataset.coco_dataset import mscoco_label2name_remap80
 
 
@@ -369,6 +370,7 @@ def build_model(config_path: str, resume_path: str, device: torch.device):
 
 
 def main(args):
+    initialize_npu(args.device)
     device = torch.device(args.device)
     model, img_size, task = build_model(args.config, args.resume, device)
 
@@ -403,7 +405,7 @@ if __name__ == "__main__":
         "-d",
         "--device",
         default="cuda:0",
-        help="Device to run inference on (e.g., 'cuda:0', 'xpu:0', 'xpu' or 'cpu')",
+        help="Device to run inference on (e.g., 'cuda:0', 'xpu:0', 'xpu', 'npu:0' or 'cpu')",
     )
     parser.add_argument("-t", "--thresh", type=float, default=0.4)
     parser.add_argument("--num-workers", type=int, default=4, help="Thread workers for video draw/write")

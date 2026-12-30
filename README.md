@@ -112,6 +112,41 @@ python tools/inference/torch_inf.py -c configs/h2detr/h2detr_l.yml -r path/to/h2
 ```
 
 
+### Ascend NPU (single device, experimental)
+
+For Ascend NPU evaluation, prepare a compatible CANN, PyTorch and TorchNPU
+(`torch-npu`) environment first. TorchNPU is optional and is loaded explicitly
+only when `-d npu:0` is selected. Existing CPU, CUDA and XPU commands are unchanged.
+
+Tested with H2-DETR-N on Ascend A3, CANN 9.2.2, PyTorch 2.10.0,
+TorchNPU 2.10.0.post7 and Python 3.12.
+
+```bash
+ASCEND_RT_VISIBLE_DEVICES=0 python tools/inference/torch_inf.py \
+  -c configs/h2detr/h2detr_n.yml -r path/to/h2detr_n.pth \
+  -i path/to/image.jpg -d npu:0
+```
+
+For single-device FP32 fine-tuning, configure the dataset paths as described
+below and use the existing SciPy matcher instead of the CUDA/Triton matcher:
+
+```bash
+ASCEND_RT_VISIBLE_DEVICES=0 python train.py \
+  -c configs/h2detr/h2detr_n.yml -t path/to/h2detr_n.pth -d npu:0 \
+  -u H2DETRCriterion.matcher.lap_backend=scipy \
+     train_dataloader.total_batch_size=2 val_dataloader.total_batch_size=2
+```
+
+The matching cost is copied to the CPU for SciPy's linear assignment; the
+model forward and backward run on the NPU. The optional CUDA/Triton
+`torch-linear-assignment` backend is not required for this SciPy path.
+Do not use `--use-amp` or
+`torchrun` for this experimental path. Distributed training, AMP and
+TensorRT deployment are outside its validated scope.
+
+All use of H2-DETR remains subject to the project's [license](LICENSE.md).
+
+
 ---
 
 ## 3. Dataset Preparation

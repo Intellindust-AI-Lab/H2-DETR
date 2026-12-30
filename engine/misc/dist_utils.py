@@ -25,8 +25,31 @@ from torch.utils.data import DistributedSampler
 from ..data import DataLoader
 
 
+_explicit_npu = False
+
+
+def initialize_npu(device):
+    """Register TorchNPU only when an NPU device is explicitly requested."""
+    global _explicit_npu
+    if device is None or str(device).split(':', 1)[0] != 'npu':
+        _explicit_npu = False
+        return
+    if int(os.getenv('WORLD_SIZE', '1')) > 1:
+        raise RuntimeError('Only single-NPU execution is supported.')
+    try:
+        import torch_npu  # noqa: F401 (registers the npu device with PyTorch)
+    except ImportError as exc:
+        raise RuntimeError('NPU execution requires a compatible torch-npu installation.') from exc
+    if not torch.npu.is_available():
+        raise RuntimeError('An NPU device was requested, but no NPU is available.')
+    torch.npu.set_device(device)
+    _explicit_npu = True
+
+
 def _accelerator_module():
-    """Return the active accelerator module (torch.xpu or torch.cuda), or None on CPU-only setups."""
+    """Return the explicit NPU or the existing XPU/CUDA accelerator, if available."""
+    if _explicit_npu:
+        return torch.npu
     if getattr(torch, 'xpu', None) is not None and torch.xpu.is_available():
         return torch.xpu
     if torch.cuda.is_available():
@@ -35,7 +58,7 @@ def _accelerator_module():
 
 
 def current_device() -> str:
-    """Return the device type string ('xpu', 'cuda' or 'cpu') for the active accelerator."""
+    """Return the device type string ('npu', 'xpu', 'cuda' or 'cpu') for the active accelerator."""
     accelerator = _accelerator_module()
     if accelerator is None:
         return 'cpu'
@@ -50,6 +73,13 @@ def setup_distributed(print_rank: int=0, print_method: str='builtin', seed: int=
         print_method, (builtin, rich)
         seed,
     """
+    if _explicit_npu:
+        setup_print(get_rank() == print_rank, method=print_method)
+        if seed is not None:
+            setup_seed(seed)
+        print('Single-NPU mode.')
+        return False
+
     try:
         # https://pytorch.org/docs/stable/elastic/run.html
         RANK = int(os.getenv('RANK', -1))
@@ -247,7 +277,9 @@ def all_gather(data):
 def sync_time():
     """sync_time
     """
-    if torch.cuda.is_available():
+    if _explicit_npu:
+        torch.npu.synchronize()
+    elif torch.cuda.is_available():
         torch.cuda.synchronize()
 
     return time.time()
@@ -263,7 +295,9 @@ def setup_seed(seed: int, deterministic=False):
     np.random.seed(seed)
     torch.manual_seed(seed)
 
-    if torch.cuda.is_available():
+    if _explicit_npu:
+        torch.npu.manual_seed_all(seed)
+    elif torch.cuda.is_available():
         torch.cuda.manual_seed_all(seed)
 
     # memory will be large when setting deterministic to True
